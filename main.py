@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 import os
-import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import logging
 from colorama import Fore
 from TwitchChannelPointsMiner import TwitchChannelPointsMiner
@@ -18,28 +16,7 @@ from TwitchChannelPointsMiner.classes.entities.Bet import Strategy, BetSettings,
 from TwitchChannelPointsMiner.classes.entities.Streamer import Streamer, StreamerSettings
 
 
-class HealthCheck(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-type", "text/plain")
-        self.end_headers()
-        self.wfile.write(b"OK")
 
-    def log_message(self, format, *args):
-        pass
-
-
-def start_web_server():
-    port = int(os.environ.get("PORT", 10000))
-    server = HTTPServer(("0.0.0.0", port), HealthCheck)
-    print(f"Health server running on port {port}")
-    server.serve_forever()
-
-
-threading.Thread(target=start_web_server, daemon=True).start()
-
-
-threading.Thread(target=start_web_server, daemon=True).start()
 
 twitch_miner = TwitchChannelPointsMiner(
     username="wlazly_",
