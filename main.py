@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import logging
 from colorama import Fore
 from TwitchChannelPointsMiner import TwitchChannelPointsMiner
@@ -14,6 +16,7 @@ from TwitchChannelPointsMiner.classes.Gotify import Gotify
 from TwitchChannelPointsMiner.classes.Settings import Priority, Events, FollowersOrder
 from TwitchChannelPointsMiner.classes.entities.Bet import Strategy, BetSettings, Condition, OutcomeKeys, FilterCondition, DelayMode
 from TwitchChannelPointsMiner.classes.entities.Streamer import Streamer, StreamerSettings
+
 
 class HealthCheck(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -31,6 +34,9 @@ def start_web_server():
     server = HTTPServer(("0.0.0.0", port), HealthCheck)
     print(f"Health server running on port {port}")
     server.serve_forever()
+
+
+threading.Thread(target=start_web_server, daemon=True).start()
 
 
 threading.Thread(target=start_web_server, daemon=True).start()
