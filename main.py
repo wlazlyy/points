@@ -403,7 +403,8 @@ twitch_miner = TwitchChannelPointsMiner(
     disable_at_in_nickname=False,
     logger_settings=LoggerSettings(
         save=True,
-        console_level=logging.INFO,
+        # DEBUG temporarily exposes the playback/HLS/Spade request results in Render logs.
+        console_level=logging.DEBUG,
         console_username=False,
         auto_clear=True,
         time_zone="",
@@ -475,7 +476,9 @@ STREAMERS = [
         settings=StreamerSettings(
             make_predictions=False,
             follow_raid=True,
-            claim_drops=False,
+            # IMPORTANT: False disables the viewing-progress counter in this miner.
+            claim_drops=True,
+            watch_streak=True,
             bet=BetSettings(
                 strategy=Strategy.PERCENTAGE,
                 percentage=5,
@@ -496,6 +499,14 @@ STREAMERS = [
 def main():
     logger.info("Starting Twitch Channel Points Miner...")
     logger.info("Configured streamer count: %s", len(STREAMERS))
+    for streamer in STREAMERS:
+        logger.info(
+            "Streamer config: %s | claim_drops=%s | watch_streak=%s | chat=%s",
+            streamer.username,
+            streamer.settings.claim_drops,
+            streamer.settings.watch_streak,
+            streamer.settings.chat,
+        )
     twitch_miner.mine(
         STREAMERS,
         followers=False,
